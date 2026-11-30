@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { getAuth } from "firebase-admin/auth";
-import { getApps, initializeApp } from "firebase-admin/app";
+import "./firebase.js";
 import { OAuth2Client } from "google-auth-library";
 import { ApiError, statusForCode, type ApiRequest } from "./errors.js";
 import { processPlaySubscriptionNotification, verifyGlyphSubscription } from "./billing.js";
@@ -23,10 +23,6 @@ import {
   startCustomMatch,
   submitMatchGuess,
 } from "./social.js";
-
-if (getApps().length === 0) {
-  initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID ?? "glyph-48c66" });
-}
 
 const firebaseAuth = getAuth();
 const oidcClient = new OAuth2Client();

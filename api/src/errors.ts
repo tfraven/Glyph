@@ -1,6 +1,6 @@
 export type ApiRequest = {
   auth?: { uid?: string } | null;
-  data?: Record<string, unknown>;
+  data: Record<string, unknown>;
 };
 
 export class ApiError extends Error {

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { google } from "googleapis";
+import "./firebase.js";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { ApiError, type ApiRequest } from "./errors.js";
 

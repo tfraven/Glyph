@@ -3,11 +3,10 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { getApps, initializeApp } from "firebase-admin/app";
+import "./firebase.js";
 import { FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
 import { ApiError as HttpsError, type ApiRequest } from "./errors.js";
 
-if (getApps().length === 0) initializeApp();
 const db = getFirestore();
 const moduleDirectory = dirname(fileURLToPath(import.meta.url));
 const USERNAME_PATTERN = /^[a-z0-9_]{3,16}$/;
